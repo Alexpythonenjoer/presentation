@@ -34,8 +34,8 @@ app = FastAPI(
     redoc_url="/redoc",
     openapi_url="/openapi.json",
     contact={
-        "name": "Alex",
-        "email": "egenijbruks@gmail.com",
+        "name": "Name",
+        "email": "example@mail.com",
     },
     license_info={
         "name": "MIT",
