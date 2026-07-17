@@ -6,6 +6,7 @@ from app.core.logging import get_logger
 
 logger = get_logger(__name__)
 
+
 # Инициализация клиента OpenAI (используем новую версию библиотеки)
 client = openai.AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
 

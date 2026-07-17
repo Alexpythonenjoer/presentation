@@ -8,6 +8,8 @@ from app.exceptions import EmailSendException
 
 logger = get_logger(__name__)
 
+
+
 async def send_smtp_email(
     to_email: str,
     subject: str,

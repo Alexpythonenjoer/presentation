@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Свяжитесь с нами</h1>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="name" placeholder="Иван Петров" required minlength="2">
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+79001234567" required pattern="\+7\d{10}">
+            </div>
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="ivan@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="comment">Комментарий *</label>
+                <textarea id="comment" name="comment" rows="4" placeholder="Ваше сообщение..." required minlength="1"></textarea>
+            </div>
+            <button type="submit" id="submitBtn">Отправить</button>
+        </form>
+        <div id="resultMessage" class="hidden"></div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

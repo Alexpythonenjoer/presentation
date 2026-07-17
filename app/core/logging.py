@@ -1,7 +1,14 @@
 import logging
 from logging.handlers import RotatingFileHandler
 import sys
+from app.core.context import get_request_id
 from app.core.config import settings
+
+class RequestIdFilter(logging.Filter):
+    def filter(self, record):
+        record.request_id = get_request_id()
+        return True
+
 
 def setup_logging() -> None:
     """
@@ -23,6 +30,7 @@ def setup_logging() -> None:
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(logging.INFO)
     console_handler.setFormatter(logging.Formatter(log_format, date_format))
+    console_handler.addFilter(RequestIdFilter())
     root_logger.addHandler(console_handler)
 
     # Хендлер для файла с ротацией
@@ -34,7 +42,9 @@ def setup_logging() -> None:
     )
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(logging.Formatter(log_format, date_format))
+    file_handler.addFilter(RequestIdFilter())
     root_logger.addHandler(file_handler)
+
 
 # Функция для получения логгера по имени модуля
 def get_logger(name: str) -> logging.Logger:
